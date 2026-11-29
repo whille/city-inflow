@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国城市人口流动 · 三线以上 116 城</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb;
+    --page-plane: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --gridline: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11, 11, 11, 0.10);
+    --inflow-strong: #a82b2a;
+    --inflow: #e34948;
+    --inflow-soft: #f3b7b6;
+    --neutral: #f0efec;
+    --outflow-soft: #9ec5f4;
+    --outflow: #2a78d6;
+    --outflow-strong: #184f95;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .viz-root { height: 100vh; display: flex; flex-direction: column; }
+
+  header {
+    display: flex; align-items: center; gap: 20px;
+    padding: 12px 20px; border-bottom: 1px solid var(--border);
+    background: var(--surface-1); flex: 0 0 auto;
+  }
+  h1 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: 0.01em; }
+  .subtitle { color: var(--text-muted); font-size: 12px; }
+  .spacer { flex: 1; }
+
+  .mode-switch { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .mode-switch button {
+    border: 0; background: transparent; padding: 6px 14px; font-size: 12px;
+    color: var(--text-secondary); cursor: pointer; font-family: inherit;
+  }
+  .mode-switch button.active { background: var(--text-primary); color: var(--surface-1); }
+  .mode-switch button:not(.active):hover { background: var(--gridline); }
+
+  .climate-switch { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .climate-switch button {
+    border: 0; background: transparent; padding: 6px 12px; font-size: 12px;
+    color: var(--text-secondary); cursor: pointer; font-family: inherit;
+  }
+  .climate-switch button.active { background: var(--text-primary); color: var(--surface-1); }
+  .climate-switch button:not(.active):hover { background: var(--gridline); }
+
+  main { flex: 1 1 auto; display: flex; min-height: 0; }
+  .rank-panel, .detail-panel {
+    background: var(--surface-1); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .rank-panel { width: 270px; flex: 0 0 auto; }
+  .detail-panel { width: 330px; flex: 0 0 auto; border-right: 0; border-left: 1px solid var(--border); }
+  .panel-head {
+    padding: 10px 14px 8px; font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    border-bottom: 1px solid var(--gridline); flex: 0 0 auto;
+  }
+  .panel-head .hint { font-weight: 400; color: var(--text-muted); }
+  .filter-panel { padding: 8px 14px; border-bottom: 1px solid var(--gridline); font-size: 11px; flex: 0 0 auto; }
+  .filter-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; color: var(--text-secondary); }
+  .filter-row:last-child { margin-bottom: 0; }
+  .filter-row input[type="checkbox"] { accent-color: var(--text-primary); margin: 0; }
+  .filter-row input[type="range"] { width: 74px; accent-color: var(--text-secondary); }
+  .filter-row input[type="range"]:disabled { opacity: 0.35; }
+  .filter-row select {
+    border: 1px solid var(--border); border-radius: 3px; background: var(--surface-1);
+    color: var(--text-secondary); font-size: 11px; padding: 0 2px; font-family: inherit;
+  }
+  .filter-row b { font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; min-width: 22px; text-align: right; }
+  .filter-reset {
+    margin-left: auto; border: 0; background: transparent; color: var(--text-muted);
+    font-size: 10px; cursor: pointer; padding: 0; font-family: inherit;
+  }
+  .filter-reset:hover { color: var(--text-primary); }
+  .rank-list { flex: 1 1 auto; overflow-y: auto; padding: 4px 0 12px; }
+  .rank-item {
+    display: grid; grid-template-columns: 22px 62px 1fr 52px; align-items: center; gap: 6px;
+    padding: 3px 14px; cursor: pointer; border-left: 2px solid transparent;
+  }
+  .rank-item:hover { background: var(--page-plane); }
+  .rank-item.selected { background: #f2f1ec; border-left-color: var(--text-primary); }
+  .rank-idx { color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; text-align: right; }
+  .rank-name { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-barwrap { height: 10px; position: relative; }
+  .rank-bar { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; min-width: 1px; }
+  .rank-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 12px; }
+  .rank-divider { margin: 6px 14px; border-top: 1px dashed var(--gridline); }
+
+  .map-panel { flex: 1 1 auto; min-width: 0; position: relative; }
+  #map { position: absolute; inset: 0; }
+
+  .legend {
+    position: absolute; left: 16px; bottom: 16px; background: rgba(252,252,251,0.92);
+    border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 11px;
+    color: var(--text-secondary); line-height: 1.7; backdrop-filter: blur(4px);
+  }
+  .legend .ramp { display: flex; align-items: center; gap: 0; margin: 4px 0 2px; }
+  .legend .ramp i { width: 26px; height: 8px; display: block; }
+  .legend .ramp i:first-child { border-radius: 2px 0 0 2px; }
+  .legend .ramp i:last-child { border-radius: 0 2px 2px 0; }
+  .legend .ramp-labels { display: flex; justify-content: space-between; color: var(--text-muted); }
+
+  .detail-body { flex: 1 1 auto; overflow-y: auto; padding: 14px; }
+  .detail-empty { color: var(--text-muted); padding: 30px 10px; text-align: center; line-height: 1.8; }
+  .city-title { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+  .city-title .name { font-size: 20px; font-weight: 600; }
+  .tier-badge {
+    font-size: 11px; padding: 1px 7px; border-radius: 3px;
+    background: var(--page-plane); border: 1px solid var(--border); color: var(--text-secondary);
+  }
+  .hero-figure { margin: 14px 0 4px; }
+  .hero-figure .num { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .hero-figure .unit { font-size: 13px; color: var(--text-secondary); margin-left: 4px; }
+  .hero-figure .cap { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 12px 0; }
+  .kv-grid .k { color: var(--text-muted); font-size: 11px; }
+  .kv-grid .v { font-variant-numeric: tabular-nums; font-size: 13px; }
+  .source-line { font-size: 10px; color: var(--text-muted); line-height: 1.6; word-break: break-all; margin-bottom: 6px; }
+  .chart-block { margin-top: 10px; }
+  .chart-block .t { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+  .missing-note {
+    margin-top: 8px; padding: 6px 8px; font-size: 11px; color: var(--text-secondary);
+    background: var(--page-plane); border-radius: 4px; line-height: 1.6;
+  }
+  footer {
+    flex: 0 0 auto; padding: 6px 20px; font-size: 10.5px; color: var(--text-muted);
+    border-top: 1px solid var(--border); background: var(--surface-1); line-height: 1.5;
+  }
+  footer b { font-weight: 600; color: var(--text-secondary); }
+  @media (max-width: 1100px) {
+    .rank-panel { width: 210px; }
+    .detail-panel { width: 280px; }
+    h1 { font-size: 14px; }
+    .subtitle { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>中国城市人口流动</h1>
+    <span class="subtitle">三线以上 116 城 · 人口净流入 × 气候宜居</span>
+    <span class="spacer"></span>
+    <div class="mode-switch" id="prov-switch">
+      <button data-dim="stock" class="active">省份：净流入</button>
+      <button data-dim="climate">省份：气候</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="rank-panel">
+      <div class="panel-head" id="rank-title">净流入排行 <span class="hint">· 万人</span></div>
+      <div class="filter-panel" id="filter-panel">
+        <div class="filter-row">
+          <label><input type="checkbox" id="f-score-on"> 宜居 ≥ <b id="f-score-val">70</b> 分</label>
+          <input type="range" id="f-score" min="40" max="90" value="70" disabled>
+          <button class="filter-reset" id="filter-reset">重置</button>
+        </div>
+        <div class="filter-row">
+          <label><input type="checkbox" id="f-net-on"> 净流入
+            <select id="f-net-dir"><option value="ge">≥</option><option value="le">≤</option></select>
+            <b id="f-net-val">20</b>%</label>
+          <input type="range" id="f-net" min="-20" max="60" value="20" disabled>
+        </div>
+      </div>
+      <div class="rank-list" id="rank-list"></div>
+    </aside>
+
+    <section class="map-panel">
+      <div id="map"></div>
+      <div class="legend" id="legend">
+        <div id="legend-title">存量净流入（常住 − 户籍）</div>
+        <div class="ramp" id="legend-ramp"></div>
+        <div class="ramp-labels" id="legend-labels"></div>
+      </div>
+    </section>
+
+    <aside class="detail-panel">
+      <div class="panel-head">城市详情</div>
+      <div class="detail-body" id="detail-body">
+        <div class="detail-empty">点击地图气泡或左侧排行<br>查看城市详情</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <b>数据来源</b>：存量口径为 2024 年末「常住人口 − 户籍人口」，单位万人 —— 省份为<b>全省</b>口径（31 省中 12 净流入 / 19 净流出），城市为该市口径（头部城市几乎全为净流入，与全省形成反差）；
+    气候为 Open-Meteo（ERA5）2015-2024 逐日气温计算，省级以省会城市代表；宜居评分 = 夏温/冬温/湿度/海拔/日照 5 项均权。
+  </footer>
+</div>
+
+<script>/*__ECHARTS_LIB__*/</script>
+<script>
+const GEO_DATA = /*__GEO_DATA__*/;
+const APP_DATA = /*__APP_DATA__*/;
+
+(function () {
+  'use strict';
+
+  const COLORS = {
+    inflowStrong: '#a82b2a', inflow: '#e34948', inflowSoft: '#f3b7b6',
+    neutral: '#d9d8d3', outflowSoft: '#9ec5f4', outflow: '#2a78d6', outflowStrong: '#184f95',
+    noData: '#f2f1ed', surface: '#fcfcfb', text: '#0b0b0b', textSecondary: '#52514e',
+    muted: '#898781', grid: '#e1e0d9', baseline: '#c3c2b7'
+  };
+
+  const STOCK_STOPS = [
+    { min: 300, color: COLORS.inflowStrong, label: '300+' },
+    { min: 100, color: COLORS.inflow, label: '100–300' },
+    { min: 20, color: COLORS.inflowSoft, label: '20–100' },
+    { min: -20, color: COLORS.neutral, label: '−20–20' },
+    { min: -100, color: COLORS.outflowSoft, label: '−100–−20' },
+    { min: -300, color: COLORS.outflow, label: '−300–−100' },
+    { min: -Infinity, color: COLORS.outflowStrong, label: '< −300' }
+  ];
+
+  // 省级口径范围大（-1732 ~ +2532），单独一套分段
+  const PROV_STOPS = [
+    { min: 1500, color: COLORS.inflowStrong },
+    { min: 600, color: COLORS.inflow },
+    { min: 100, color: COLORS.inflowSoft },
+    { min: -100, color: COLORS.neutral },
+    { min: -600, color: COLORS.outflowSoft },
+    { min: -1500, color: COLORS.outflow },
+    { min: -Infinity, color: COLORS.outflowStrong }
+  ];
+
+  // 气候维度只用一个指标：宜居综合评分（越高越宜居，绿色阶梯由 palette green 派生明度）
+  const SCORE_STOPS = [
+    { min: 78, color: '#006300' },
+    { min: 72, color: '#008300' },
+    { min: 66, color: '#7bc47b' },
+    { min: 60, color: '#c8e6c8' },
+    { min: -Infinity, color: '#e8e7e2' }
+  ];
+
+  function colorFor(value, stops) {
+    if (value === null || value === undefined) return null;
+    for (const s of stops) if (value >= s.min) return s.color;
+    return stops[stops.length - 1].color;
+  }
+
+  const CITY_PROVINCE = {
+    '上海市': '上海市', '北京市': '北京市', '深圳市': '广东省', '广州市': '广东省',
+    '东莞市': '广东省', '佛山市': '广东省', '惠州市': '广东省', '珠海市': '广东省', '中山市': '广东省',
+    '成都市': '四川省', '杭州市': '浙江省', '宁波市': '浙江省', '温州市': '浙江省', '金华市': '浙江省',
+    '嘉兴市': '浙江省', '台州市': '浙江省', '绍兴市': '浙江省', '重庆市': '重庆市',
+    '武汉市': '湖北省', '苏州市': '江苏省', '南京市': '江苏省', '无锡市': '江苏省', '常州市': '江苏省',
+    '南通市': '江苏省', '徐州市': '江苏省', '西安市': '陕西省', '长沙市': '湖南省', '天津市': '天津市',
+    '郑州市': '河南省', '洛阳市': '河南省', '合肥市': '安徽省', '昆明市': '云南省', '沈阳市': '辽宁省', '大连市': '辽宁省',
+    '济南市': '山东省', '青岛市': '山东省', '潍坊市': '山东省', '烟台市': '山东省', '临沂市': '山东省',
+    '厦门市': '福建省', '福州市': '福建省', '泉州市': '福建省', '哈尔滨市': '黑龙江省',
+    '石家庄市': '河北省', '南昌市': '江西省', '南宁市': '广西壮族自治区', '贵阳市': '贵州省',
+    '乌鲁木齐市': '新疆维吾尔自治区', '兰州市': '甘肃省'
+  };
+
+  const cities = APP_DATA.cities;
+  // 三线城市在数据里自带 province 字段，合并进映射（否则省份聚合会漏）
+  cities.forEach(c => { if (c.province) CITY_PROVINCE[c.name] = c.province; });
+  const stockMap = APP_DATA.stock || {};
+  const provinceStock = APP_DATA.province || {};
+  const provinceResident = APP_DATA.provinceResident || {};
+  const cityClimate = APP_DATA.climate || {};
+  const provinceClimate = APP_DATA.climateProvince || {};
+  // 数据有最热月字段时用最热月口径，否则回退到 6-8 月均值（ERA5 旧数据）
+  const hasHottest = Object.values(cityClimate).some(c => c.hottest_high != null);
+  const byName = {};
+  cities.forEach(c => { byName[c.name] = c; });
+
+  const urlParams = new URLSearchParams(location.search);
+  // 只有综合视图；省份配色在「净流入 / 气候（宜居评分）」之间切换
+  let provinceDim = urlParams.get('prov') === 'climate' ? 'climate' : 'stock';
+  let selected = null;
+  // 筛选：null = 不启用；net = { dir: 'ge'|'le', value }
+  const filters = { scoreMin: null, net: null };
+
+  echarts.registerMap('china', GEO_DATA);
+
+  const mapChart = echarts.init(document.getElementById('map'), null, { renderer: 'canvas' });
+
+  function stockOf(name) {
+    const s = stockMap[name];
+    return s && typeof s.net_inflow_wan === 'number' ? s.net_inflow_wan : null;
+  }
+
+  function provinceDataStock() {
+    const agg = {};
+    cities.forEach(c => {
+      const p = CITY_PROVINCE[c.name];
+      const v = stockOf(c.name);
+      if (p && v !== null) agg[p] = (agg[p] || 0) + v;
+    });
+    return Object.entries(agg).map(([name, value]) => ({ name, value }));
+  }
+
+  const tooltipDispatch = p => (byName[p.name] ? mixedTooltip(p.name) : provinceTooltip(p));
+
+  const TOOLTIP_BASE = {
+    backgroundColor: COLORS.surface, borderColor: COLORS.baseline, borderWidth: 0.5,
+    textStyle: { color: COLORS.text, fontSize: 11, lineHeight: 17 },
+    extraCssText: 'box-shadow: 0 2px 8px rgba(11,11,11,0.08);'
+  };
+
+  const fmtSigned = (v, digits) => `${v >= 0 ? '+' : ''}${v.toFixed(digits)}`;
+  const mutedSpan = s => `<span style="color:${COLORS.muted}">${s}</span>`;
+
+  function provinceTooltip(p) {
+    const v = provinceStock[p.name];
+    const res = provinceResident[p.name];
+    const cc = provinceClimate[p.name];
+    let html = `<b>${p.name}</b>`;
+    if (v !== undefined) {
+      const pct = typeof res === 'number' && res > 0 ? `（${(v / res * 100).toFixed(1)}%）` : '';
+      html += `<br>全省净流入 <b>${fmtSigned(v, 0)} 万人</b>${pct}`;
+    } else {
+      html += `<br>${mutedSpan('暂无全省数据')}`;
+    }
+    if (cc) {
+      const score = liveabilityScore(cc);
+      html += `<br>${mutedSpan(`省会 ${cc.hottest_high ?? cc.summer_high}°C / ${cc.coldest_low ?? cc.winter_low}°C · 湿度 ${cc.humidity ?? '—'}% · 海拔 ${cc.elevation ?? '—'}m${score !== null ? ' · 宜居 ' + score.toFixed(0) : ''}`)}`;
+    }
+    return html;
+  }
+
+  // 净流入占常住人口的比重，用来横向比较城市「外来人口厚度」
+  function stockShare(name) {
+    const s = stockMap[name] || {};
+    const v = stockOf(name);
+    if (v === null || typeof s.resident_wan !== 'number' || s.resident_wan <= 0) return '';
+    return `（${(v / s.resident_wan * 100).toFixed(1)}%）`;
+  }
+
+  function climateOf(name) { return cityClimate[name] || null; }
+
+  // 宜居评分：夏温/冬温/湿度/海拔/日照 5 项各 0-100 后均权，公式透明可复核
+  function liveabilityScore(cc) {
+    if (!cc || cc.summer_high == null || cc.winter_low == null) return null;
+    const clamp = v => Math.min(100, Math.max(0, v));
+    const summer = clamp(100 - Math.max(0, (cc.hottest_high ?? cc.summer_high) - 24) * 8);
+    const winter = clamp(100 - Math.max(0, 10 - (cc.coldest_low ?? cc.winter_low)) * 5);
+    const humid = cc.humidity == null ? 70 : clamp(100 - Math.abs(cc.humidity - 55) * 2.5);
+    const elev = cc.elevation == null ? 70
+      : cc.elevation <= 500 ? 100
+      : cc.elevation <= 1500 ? 100 - (cc.elevation - 500) * 0.02
+      : Math.max(0, 80 - (cc.elevation - 1500) * 0.02);
+    const sun = cc.sunshine_h == null ? 80 : clamp(100 - Math.max(0, 2000 - cc.sunshine_h) * 0.02);
+    return (summer + winter + humid + elev + sun) / 5;
+  }
+
+  function climateVal(cc) {
+    return liveabilityScore(cc);
+  }
+
+  function passesFilter(name) {
+    const s = stockMap[name];
+    if (filters.scoreMin !== null) {
+      const score = liveabilityScore(climateOf(name));
+      if (score === null || score < filters.scoreMin) return false;
+    }
+    if (filters.net !== null) {
+      const rate = s && typeof s.resident_wan === 'number' && s.resident_wan > 0
+        ? s.net_inflow_wan / s.resident_wan * 100 : null;
+      if (rate === null) return false;
+      if (filters.net.dir === 'ge' ? rate < filters.net.value : rate > filters.net.value) return false;
+    }
+    return true;
+  }
+
+  function climateTooltipLines(cc, withScore = true) {
+    const summerName = cc.hottest_high != null ? `最热月(${cc.hot_month}月)` : '夏季';
+    const winterName = cc.coldest_low != null ? `最冷月(${cc.cold_month}月)` : '冬季';
+    const lines = [
+      `${summerName} <b>${cc.hottest_high ?? cc.summer_high}°C</b> · ${winterName} <b>${cc.coldest_low ?? cc.winter_low}°C</b>`,
+      `湿度 <b>${cc.humidity ?? '—'}%</b> · 海拔 <b>${cc.elevation ?? '—'}m</b>`
+    ];
+    if (cc.precip_mm != null) lines.push(`年降水 ${cc.precip_mm}mm · 日照 ${cc.sunshine_h}h`);
+    if (cc.hot_days != null) lines.push(`极端高温 &gt;35°C <b>${cc.hot_days}</b> 天/年 · 低温 &lt;0°C ${cc.cold_days ?? '—'} 天/年`);
+    if (withScore) {
+      const score = liveabilityScore(cc);
+      if (score !== null) lines.push(`宜居评分 <b>${score.toFixed(0)}</b>`);
+    }
+    return lines.join('<br>');
+  }
+
+  // 综合模式：城市节点画成半圆双色 —— 左半 = 净流入，右半 = 气候指标
+  function mixedData() {
+    return cities.filter(c => passesFilter(c.name)).map(c => ({
+      value: [c.lng, c.lat, stockOf(c.name), climateVal(climateOf(c.name)), c.name],
+      name: c.name
+    }));
+  }
+
+  function mixedRenderItem(params, api) {
+    const pt = api.coord([api.value(0), api.value(1)]);
+    const netV = api.value(2);
+    const cliV = api.value(3);
+    const name = api.value(4);
+    const r = 8;
+    const cNet = netV === null || netV === undefined ? COLORS.noData : colorFor(netV, STOCK_STOPS);
+    const cCli = cliV === null || cliV === undefined ? COLORS.noData : colorFor(cliV, SCORE_STOPS);
+    const isSel = name === selected;
+    const stroke = isSel
+      ? { stroke: COLORS.text, lineWidth: 2 }
+      : { stroke: 'rgba(252,252,251,0.85)', lineWidth: 1 };
+    return {
+      type: 'group',
+      children: [
+        {
+          type: 'path',
+          shape: { pathData: `M${pt[0]},${pt[1] - r} A${r},${r} 0 0 0 ${pt[0]},${pt[1] + r} Z` },
+          style: { fill: cNet, ...stroke }
+        },
+        {
+          type: 'path',
+          shape: { pathData: `M${pt[0]},${pt[1] - r} A${r},${r} 0 0 1 ${pt[0]},${pt[1] + r} Z` },
+          style: { fill: cCli, ...stroke }
+        }
+      ]
+    };
+  }
+
+  function mixedTooltip(name) {
+    const c = byName[name];
+    if (!c) return name;
+    const s = stockMap[name] || {};
+    let html = `<b>${name}</b>`;
+    const netV = stockOf(name);
+    if (netV !== null) {
+      const pct = typeof s.resident_wan === 'number' && s.resident_wan > 0
+        ? `（${(netV / s.resident_wan * 100).toFixed(1)}%）` : '';
+      html += `<br>净流入 <b>${fmtSigned(netV, 1)} 万人</b>${pct}`;
+    }
+    const cc = climateOf(name);
+    if (cc) html += `<br>${climateTooltipLines(cc)}`;
+    return html;
+  }
+
+  function buildMapOption() {
+    return {
+      backgroundColor: 'transparent',
+      // geo 的 tooltip 不继承全局 formatter，且会拦截 scatter 悬停，所以两处共用同一个分发函数
+      tooltip: { trigger: 'item', ...TOOLTIP_BASE, formatter: tooltipDispatch },
+      geo: {
+        map: 'china',
+        roam: true,
+        zoom: 1.05,
+        layoutCenter: ['50%', '52%'],
+        layoutSize: '96%',
+        silent: false,
+        label: { show: false },
+        itemStyle: { areaColor: COLORS.noData, borderColor: COLORS.baseline, borderWidth: 0.6 },
+        tooltip: { show: true, formatter: tooltipDispatch },
+        emphasis: {
+          label: { show: true, color: COLORS.textSecondary, fontSize: 10 },
+          itemStyle: { areaColor: '#e8e7e1' }
+        }
+      },
+      series: [{
+        type: 'custom',
+        coordinateSystem: 'geo',
+        geoIndex: 0,
+        renderItem: mixedRenderItem,
+        data: mixedData(),
+        z: 10
+      }]
+    };
+  }
+
+  // 省份着色用全省口径（常住 − 户籍），不是 49 城之和：
+  // 只算头部城市会把河南、四川这类净流出大省画成正的，全省口径才反映真实流向。
+  function applyRegions(option) {
+    if (provinceDim === 'climate') {
+      option.geo.regions = Object.entries(provinceClimate).map(([name, cc]) => ({
+        name,
+        itemStyle: { areaColor: colorFor(climateVal(cc), SCORE_STOPS) }
+      }));
+      return option;
+    }
+    option.geo.regions = Object.entries(provinceStock).map(([name, value]) => ({
+      name,
+      itemStyle: { areaColor: colorFor(value, PROV_STOPS) }
+    }));
+    return option;
+  }
+
+  mapChart.setOption(applyRegions(buildMapOption()));
+
+  mapChart.on('click', params => {
+    // 节点已改为 custom series，按城市名表判断，不再看 seriesType
+    const name = params.name || (params.data && params.data.name);
+    if (name && byName[name]) selectCity(name);
+  });
+
+  // ---------- 排行 ----------
+  const rankList = document.getElementById('rank-list');
+  const rankTitle = document.getElementById('rank-title');
+
+  function renderRank() {
+    const rows = cities.filter(c => passesFilter(c.name)).map(c => {
+      const v = stockOf(c.name);
+      return { name: c.name, tier: c.tier, v };
+    });
+    const withVal = rows.filter(r => r.v !== null).sort((a, b) => b.v - a.v);
+    const missing = rows.filter(r => r.v === null);
+    const maxAbs = Math.max(...withVal.map(r => Math.abs(r.v)), 1e-6);
+
+    const nIn = withVal.filter(r => r.v > 0).length;
+    const nOut = withVal.filter(r => r.v < 0).length;
+    const tally = `<span class="hint"> · ${nIn}↑ ${nOut}↓</span>`;
+    const filtered = filters.scoreMin !== null || filters.net !== null;
+    rankTitle.innerHTML = `存量净流入 <span class="hint">· 万人 · 2024</span>${tally}${filtered ? '<span class="hint"> · 已筛选</span>' : ''}`;
+
+    let html = '';
+    withVal.forEach((r, i) => {
+      const pct = Math.max(1.5, 100 * Math.abs(r.v) / maxAbs);
+      const color = r.v >= 0 ? COLORS.inflow : COLORS.outflow;
+      const arrow = r.v >= 0 ? '▲' : '▼';
+      const valStr = r.v.toFixed(0);
+      html += `<div class="rank-item${selected === r.name ? ' selected' : ''}" data-city="${r.name}">
+        <span class="rank-idx">${i + 1}</span>
+        <span class="rank-name">${r.name.replace('市', '')}</span>
+        <span class="rank-barwrap"><i class="rank-bar" style="left:0;width:${pct}%;background:${color}"></i></span>
+        <span class="rank-val">${arrow} ${valStr}</span>
+      </div>`;
+    });
+    if (missing.length) {
+      html += `<div class="rank-divider"></div>`;
+      const missLabel = '待补';
+      missing.forEach(r => {
+        html += `<div class="rank-item${selected === r.name ? ' selected' : ''}" data-city="${r.name}">
+          <span class="rank-idx">—</span>
+          <span class="rank-name" style="color:var(--text-muted)">${r.name.replace('市', '')}</span>
+          <span class="rank-barwrap"></span>
+          <span class="rank-val" style="color:var(--text-muted)">${missLabel}</span>
+        </div>`;
+      });
+    }
+    rankList.innerHTML = html;
+    rankList.querySelectorAll('.rank-item').forEach(el => {
+      el.addEventListener('click', () => selectCity(el.dataset.city));
+    });
+  }
+
+  // ---------- 详情 ----------
+  const detailBody = document.getElementById('detail-body');
+
+  function renderDetail() {
+    if (!selected) {
+      detailBody.innerHTML = '<div class="detail-empty">点击地图气泡或左侧排行<br>查看城市详情</div>';
+      return;
+    }
+    const c = byName[selected];
+    const stockVal = stockOf(selected);
+    const cc = climateOf(selected);
+    const score = liveabilityScore(cc);
+    const netColor = stockVal === null ? COLORS.muted : (stockVal >= 0 ? COLORS.inflow : COLORS.outflow);
+
+    const climateBlock = cc ? `
+      <div class="kv-grid" style="margin-top:8px">
+        <div><div class="k">宜居评分</div><div class="v" style="color:${score === null ? COLORS.muted : colorFor(score, SCORE_STOPS)}">${score === null ? '—' : score.toFixed(0)} 分</div></div>
+        <div><div class="k">海拔</div><div class="v">${cc.elevation ?? '—'} m</div></div>
+        <div><div class="k">${cc.hottest_high != null ? `最热月(${cc.hot_month}月)` : '夏季均高'}</div><div class="v">${cc.hottest_high ?? cc.summer_high}°C</div></div>
+        <div><div class="k">${cc.coldest_low != null ? `最冷月(${cc.cold_month}月)` : '冬季均低'}</div><div class="v">${cc.coldest_low ?? cc.winter_low}°C</div></div>
+        <div><div class="k">年均湿度</div><div class="v">${cc.humidity ?? '—'}%</div></div>
+        <div><div class="k">年降水</div><div class="v">${cc.precip_mm ?? '—'} mm</div></div>
+        <div><div class="k">年高温日 &gt;35°C</div><div class="v">${cc.hot_days ?? '—'} 天</div></div>
+        <div><div class="k">年低温日 &lt;0°C</div><div class="v">${cc.cold_days ?? '—'} 天</div></div>
+      </div>` : '';
+
+    detailBody.innerHTML = `
+      <div class="city-title"><span class="name">${selected.replace('市', '')}</span><span class="tier-badge">${c.tier}</span></div>
+      <div class="hero-figure">
+        <span class="num" style="color:${netColor}">${stockVal === null ? '—' : (stockVal >= 0 ? '+' : '') + stockVal.toFixed(1)}</span>
+        <span class="unit">万人</span>
+        <div class="cap">存量净流入（常住 − 户籍）· 2024</div>
+      </div>
+      ${climateBlock}
+      <div class="source-line">气候：2015-2024 均值 · Open-Meteo（ERA5）· 评分 = 夏温/冬温/湿度/海拔/日照 5 项均权</div>
+    `;
+  }
+
+  function highlightedScatter() {
+    return mixedData();  // 新数组引用触发 custom 重绘，renderItem 内读最新 selected
+  }
+
+  function selectCity(name) {
+    selected = name;
+    renderRank();
+    renderDetail();
+    mapChart.setOption({ series: [{ data: highlightedScatter() }] });
+  }
+
+  // ---------- 省份配色切换 ----------
+  const provSwitch = document.getElementById('prov-switch');
+  const legendTitle = document.getElementById('legend-title');
+  const legendRamp = document.getElementById('legend-ramp');
+  const legendLabels = document.getElementById('legend-labels');
+
+  function renderLegend() {
+    const sub = `<div style="color:var(--text-muted);font-size:10px;margin-top:3px">`;
+    let stops, labels, title;
+    if (provinceDim === 'climate') {
+      stops = SCORE_STOPS;
+      title = `省份：宜居综合评分（省会代表）${sub}节点：左半 = 净流入 · 右半 = 宜居评分</div>`;
+      labels = ['不宜居', '', '宜居'];
+    } else {
+      stops = PROV_STOPS;
+      title = `省份：全省净流入（常住 − 户籍，万人）${sub}节点：左半 = 该市净流入 · 右半 = 宜居评分</div>`;
+      labels = ['净流出', '0', '净流入'];
+    }
+    legendTitle.innerHTML = title;
+    legendRamp.innerHTML = [...stops].reverse().map(s => `<i style="background:${s.color}"></i>`).join('');
+    legendLabels.innerHTML = labels.map(l => `<span>${l}</span>`).join('');
+  }
+
+  function refreshMap() {
+    mapChart.setOption(applyRegions(buildMapOption()), true);
+    if (selected) mapChart.setOption({ series: [{ data: highlightedScatter() }] });
+  }
+
+  provSwitch.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    provinceDim = btn.dataset.dim;
+    provSwitch.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    renderLegend();
+    refreshMap();
+  });
+
+  // ---------- 筛选 ----------
+  const fScoreOn = document.getElementById('f-score-on');
+  const fScore = document.getElementById('f-score');
+  const fScoreVal = document.getElementById('f-score-val');
+  const fNetOn = document.getElementById('f-net-on');
+  const fNet = document.getElementById('f-net');
+  const fNetVal = document.getElementById('f-net-val');
+  const fNetDir = document.getElementById('f-net-dir');
+
+  function applyFilters() {
+    filters.scoreMin = fScoreOn.checked ? Number(fScore.value) : null;
+    filters.net = fNetOn.checked ? { dir: fNetDir.value, value: Number(fNet.value) } : null;
+    fScore.disabled = !fScoreOn.checked;
+    fNet.disabled = !fNetOn.checked;
+    fScoreVal.textContent = fScore.value;
+    fNetVal.textContent = fNet.value;
+    refreshMap();
+    renderRank();
+  }
+  [fScoreOn, fScore, fNetOn, fNet, fNetDir].forEach(el => el.addEventListener('input', applyFilters));
+  document.getElementById('filter-reset').addEventListener('click', () => {
+    fScoreOn.checked = false;
+    fNetOn.checked = false;
+    applyFilters();
+  });
+
+  provSwitch.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.dim === provinceDim));
+
+  window.addEventListener('resize', () => mapChart.resize());
+
+  renderLegend();
+  renderRank();
+
+
+  // 默认选中存量最大的城市，或 URL 指定的城市
+  const urlCity = urlParams.get('city');
+  const first = urlCity && byName[urlCity]
+    ? byName[urlCity]
+    : cities.slice().sort((a, b) => (stockOf(b.name) || -1e9) - (stockOf(a.name) || -1e9))[0];
+  if (first) selectCity(first.name);
+})();
+</script>
+</body>
+</html>

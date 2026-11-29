@@ -1,0 +1,1005 @@
+{
+ "generated": "2026-11-29",
+ "note": "存量净流入 = 常住人口 − 户籍人口，单位万人，均为 2024 年末口径（昆明户籍亦为 2024 年末）。数据来源以省统计年鉴/各市统计公报为主，部分为二手汇总，confidence 标注置信度。high = 省年鉴直接来源或双源算术吻合；medium = 公报/权威媒体二手汇总；low = 单一二手来源。",
+ "cities": {
+  "深圳市": {
+   "resident_wan": 1799.18,
+   "hukou_wan": 724.16,
+   "net_inflow_wan": 1075.02,
+   "year": 2024,
+   "source_org": "深圳市 2024 统计公报（常住）+ 户籍推算（常住 − 净流入）",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "medium"
+  },
+  "上海市": {
+   "resident_wan": 2480.26,
+   "hukou_wan": 1535.09,
+   "net_inflow_wan": 945.17,
+   "year": 2024,
+   "source_org": "2025 统计年鉴汇总（今日头条）+ 智研咨询户籍口径",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "high"
+  },
+  "广州市": {
+   "resident_wan": 1898.2,
+   "hukou_wan": 1075.02,
+   "net_inflow_wan": 822.78,
+   "year": 2024,
+   "source_org": "广州市 2024 统计公报（常住）+ 户籍人口榜",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "medium"
+  },
+  "北京市": {
+   "resident_wan": 2183.2,
+   "hukou_wan": 1433.87,
+   "net_inflow_wan": 745.23,
+   "year": 2024,
+   "source_org": "北京市 2024 统计公报（常住）+ 户籍口径（常住−户籍比净流入值多 4.1 万）",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "medium"
+  },
+  "东莞市": {
+   "resident_wan": 1057.08,
+   "hukou_wan": 326.95,
+   "net_inflow_wan": 730.13,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "成都市": {
+   "resident_wan": 2147.4,
+   "hukou_wan": 1623.55,
+   "net_inflow_wan": 523.85,
+   "year": 2024,
+   "source_org": "成都市 2024 统计公报 + 2025 统计年鉴",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "high"
+  },
+  "苏州市": {
+   "resident_wan": 1298.7,
+   "hukou_wan": 794.91,
+   "net_inflow_wan": 503.79,
+   "year": 2024,
+   "source_org": "苏州市 2024 统计公报（常住）+ 江苏统计年鉴（户籍）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "佛山市": {
+   "resident_wan": 969.89,
+   "hukou_wan": 527.74,
+   "net_inflow_wan": 442.15,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "武汉市": {
+   "resident_wan": 1380.91,
+   "hukou_wan": 956.94,
+   "net_inflow_wan": 423.97,
+   "year": 2024,
+   "source_org": "武汉市 2024 统计公报 + 2025 统计年鉴",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "high"
+  },
+  "杭州市": {
+   "resident_wan": 1262.4,
+   "hukou_wan": 875.71,
+   "net_inflow_wan": 386.69,
+   "year": 2024,
+   "source_org": "杭州市 2024 统计公报 + 2025 统计年鉴",
+   "source_url": "https://www.toutiao.com/w/1862373032380554/",
+   "confidence": "high"
+  },
+  "郑州市": {
+   "resident_wan": 1308.6,
+   "hukou_wan": 938.56,
+   "net_inflow_wan": 370.04,
+   "year": 2024,
+   "source_org": "郑州市 2024 统计公报汇总",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "宁波市": {
+   "resident_wan": 977.7,
+   "hukou_wan": 624.4,
+   "net_inflow_wan": 353.3,
+   "year": 2024,
+   "source_org": "浙江 11 市 2024 人口数据汇总（浙江统计年鉴）",
+   "source_url": "https://www.163.com/dy/article/KU38832T0556A0XW.html",
+   "confidence": "medium"
+  },
+  "西安市": {
+   "resident_wan": 1316.76,
+   "hukou_wan": 1029.39,
+   "net_inflow_wan": 287.37,
+   "year": 2024,
+   "source_org": "西安市 2024 统计公报 + 户籍人口榜",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "长沙市": {
+   "resident_wan": 1061.65,
+   "hukou_wan": 778.25,
+   "net_inflow_wan": 283.4,
+   "year": 2024,
+   "source_org": "长沙市 2024 统计公报 + 中国人口和就业统计年鉴 2025",
+   "source_url": "https://www.hongheiku.com/shijirenkou/612.html",
+   "confidence": "medium"
+  },
+  "昆明市": {
+   "resident_wan": 868.7,
+   "hukou_wan": 605.89,
+   "net_inflow_wan": 262.81,
+   "year": 2024,
+   "source_org": "昆明市 2024 统计公报 + 云南年鉴 2025",
+   "source_url": "https://www.km.gov.cn/c/2025-07-18/5003243.shtml",
+   "confidence": "high"
+  },
+  "无锡市": {
+   "resident_wan": 750.5,
+   "hukou_wan": 522.94,
+   "net_inflow_wan": 227.56,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2 三大区域（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "中山市": {
+   "resident_wan": 449.46,
+   "hukou_wan": 222.11,
+   "net_inflow_wan": 227.35,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "厦门市": {
+   "resident_wan": 535.0,
+   "hukou_wan": 309.03,
+   "net_inflow_wan": 225.97,
+   "year": 2024,
+   "source_org": "福建省九个设区市国民经济主要指标（2024）",
+   "source_url": "https://tjj.np.gov.cn/d/npnj2025/cn/html/1702.html",
+   "confidence": "high"
+  },
+  "金华市": {
+   "resident_wan": 720.9,
+   "hukou_wan": 499.8,
+   "net_inflow_wan": 221.1,
+   "year": 2024,
+   "source_org": "浙江 11 市 2024 人口数据汇总（浙江统计年鉴）",
+   "source_url": "https://www.163.com/dy/article/KU38832T0556A0XW.html",
+   "confidence": "medium"
+  },
+  "南京市": {
+   "resident_wan": 957.7,
+   "hukou_wan": 745.45,
+   "net_inflow_wan": 212.25,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2 三大区域（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "贵阳市": {
+   "resident_wan": 660.25,
+   "hukou_wan": 464.3,
+   "net_inflow_wan": 195.95,
+   "year": 2024,
+   "source_org": "贵阳 2024 常住公报 + 中国人口图集户籍",
+   "source_url": "https://chinacensus.org/zh/trends/guiyang-1132/",
+   "confidence": "low"
+  },
+  "合肥市": {
+   "resident_wan": 1000.2,
+   "hukou_wan": 812.69,
+   "net_inflow_wan": 187.51,
+   "year": 2024,
+   "source_org": "合肥市 2024 统计公报汇总",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "青岛市": {
+   "resident_wan": 1044.25,
+   "hukou_wan": 857.77,
+   "net_inflow_wan": 186.48,
+   "year": 2024,
+   "source_org": "青岛市 2024 统计公报 + 山东统计年鉴",
+   "source_url": "https://www.163.com/dy/article/K3K2Q2PT05568W0A.html",
+   "confidence": "medium"
+  },
+  "嘉兴市": {
+   "resident_wan": 560.8,
+   "hukou_wan": 378.7,
+   "net_inflow_wan": 182.1,
+   "year": 2024,
+   "source_org": "浙江 11 市 2024 人口数据汇总（浙江统计年鉴）",
+   "source_url": "https://www.163.com/dy/article/KU38832T0556A0XW.html",
+   "confidence": "medium"
+  },
+  "惠州市": {
+   "resident_wan": 611.68,
+   "hukou_wan": 432.88,
+   "net_inflow_wan": 178.8,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "天津市": {
+   "resident_wan": 1364.0,
+   "hukou_wan": 1194.6,
+   "net_inflow_wan": 169.4,
+   "year": 2024,
+   "source_org": "天津市 2024 统计公报 + 户籍人口榜",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "沈阳市": {
+   "resident_wan": 924.3,
+   "hukou_wan": 764.4,
+   "net_inflow_wan": 159.9,
+   "year": 2024,
+   "source_org": "沈阳市 2024 统计公报汇总",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "乌鲁木齐市": {
+   "resident_wan": 412.84,
+   "hukou_wan": 253.35,
+   "net_inflow_wan": 159.49,
+   "year": 2024,
+   "source_org": "乌鲁木齐 2024 公报 + 中国人口和就业统计年鉴 2025（CEIC）",
+   "source_url": "https://www.ceicdata.com/zh-hans/china/population-prefecture-level-city/population-xinjiang-urumqi-household-registration",
+   "confidence": "medium"
+  },
+  "温州市": {
+   "resident_wan": 985.2,
+   "hukou_wan": 829.8,
+   "net_inflow_wan": 155.4,
+   "year": 2024,
+   "source_org": "浙江 11 市 2024 人口数据汇总（浙江统计年鉴）",
+   "source_url": "https://www.163.com/dy/article/KU38832T0556A0XW.html",
+   "confidence": "medium"
+  },
+  "常州市": {
+   "resident_wan": 538.6,
+   "hukou_wan": 389.91,
+   "net_inflow_wan": 148.69,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2 三大区域（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "大连市": {
+   "resident_wan": 754.4,
+   "hukou_wan": 609.2,
+   "net_inflow_wan": 145.2,
+   "year": 2024,
+   "source_org": "大连市统计局（红黑人口库转录）",
+   "source_url": "https://www.hongheiku.com/shijirenkou/1546.html",
+   "confidence": "medium"
+  },
+  "石家庄市": {
+   "resident_wan": 1124.66,
+   "hukou_wan": 994.79,
+   "net_inflow_wan": 129.87,
+   "year": 2024,
+   "source_org": "石家庄市 2024 统计公报汇总 + 户籍人口榜",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "济南市": {
+   "resident_wan": 951.5,
+   "hukou_wan": 827.17,
+   "net_inflow_wan": 124.33,
+   "year": 2024,
+   "source_org": "济南市 2024 统计公报 + 山东统计年鉴",
+   "source_url": "https://www.163.com/dy/article/K3K2Q2PT05568W0A.html",
+   "confidence": "medium"
+  },
+  "泉州市": {
+   "resident_wan": 891.4,
+   "hukou_wan": 774.01,
+   "net_inflow_wan": 117.39,
+   "year": 2024,
+   "source_org": "福建省九个设区市国民经济主要指标（2024）",
+   "source_url": "https://tjj.np.gov.cn/d/npnj2025/cn/html/1702.html",
+   "confidence": "high"
+  },
+  "福州市": {
+   "resident_wan": 850.1,
+   "hukou_wan": 733.5,
+   "net_inflow_wan": 116.6,
+   "year": 2024,
+   "source_org": "福建省九个设区市国民经济主要指标（2024）",
+   "source_url": "https://tjj.np.gov.cn/d/npnj2025/cn/html/1702.html",
+   "confidence": "high"
+  },
+  "南昌市": {
+   "resident_wan": 667.04,
+   "hukou_wan": 551.47,
+   "net_inflow_wan": 115.57,
+   "year": 2024,
+   "source_org": "南昌市统计局（红黑人口库转录）",
+   "source_url": "https://www.hongheiku.com/shijirenkou/1258.html",
+   "confidence": "medium"
+  },
+  "兰州市": {
+   "resident_wan": 443.65,
+   "hukou_wan": 341.3,
+   "net_inflow_wan": 102.35,
+   "year": 2024,
+   "source_org": "2024 年省会城市人口汇总表",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "绍兴市": {
+   "resident_wan": 542.9,
+   "hukou_wan": 443.2,
+   "net_inflow_wan": 99.7,
+   "year": 2024,
+   "source_org": "浙江 11 市 2024 人口数据汇总（浙江统计年鉴）",
+   "source_url": "https://www.163.com/dy/article/KU38832T0556A0XW.html",
+   "confidence": "medium"
+  },
+  "珠海市": {
+   "resident_wan": 251.85,
+   "hukou_wan": 166.44,
+   "net_inflow_wan": 85.41,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "台州市": {
+   "resident_wan": 672.9,
+   "hukou_wan": 601.9,
+   "net_inflow_wan": 71.0,
+   "year": 2024,
+   "source_org": "浙江 11 市 2024 人口数据汇总（浙江统计年鉴）",
+   "source_url": "https://www.163.com/dy/article/KU38832T0556A0XW.html",
+   "confidence": "medium"
+  },
+  "南宁市": {
+   "resident_wan": 897.19,
+   "hukou_wan": 826.79,
+   "net_inflow_wan": 70.4,
+   "year": 2024,
+   "source_org": "2024 年省会城市人口汇总表",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "烟台市": {
+   "resident_wan": 703.52,
+   "hukou_wan": 637.57,
+   "net_inflow_wan": 65.95,
+   "year": 2024,
+   "source_org": "烟台市统计局 + 中国人口和就业统计年鉴 2025",
+   "source_url": "https://www.ceicdata.com/zh-hans/china/population-prefecture-level-city/population-shandong-yantai-household-registration",
+   "confidence": "high"
+  },
+  "哈尔滨市": {
+   "resident_wan": 985.8,
+   "hukou_wan": 933.03,
+   "net_inflow_wan": 52.77,
+   "year": 2024,
+   "source_org": "哈尔滨市统计局 + 2025 黑龙江统计年鉴",
+   "source_url": "https://population.gotohui.com/list/190551.html",
+   "confidence": "medium"
+  },
+  "南通市": {
+   "resident_wan": 775.0,
+   "hukou_wan": 734.83,
+   "net_inflow_wan": 40.17,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2 三大区域（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "潍坊市": {
+   "resident_wan": 931.99,
+   "hukou_wan": 911.83,
+   "net_inflow_wan": 20.16,
+   "year": 2024,
+   "source_org": "潍坊市 2024 公报 + 城市统计年鉴户籍口径",
+   "source_url": "https://www.163.com/dy/article/K3K2Q2PT05568W0A.html",
+   "confidence": "medium"
+  },
+  "洛阳市": {
+   "resident_wan": 708.1,
+   "hukou_wan": 754.64,
+   "net_inflow_wan": -46.54,
+   "year": 2024,
+   "source_org": "洛阳市 2024 统计公报 + 中国人口和就业统计年鉴 2025",
+   "source_url": "https://www.hongheiku.com/shijirenkou/882.html",
+   "confidence": "medium"
+  },
+  "临沂市": {
+   "resident_wan": 1084.84,
+   "hukou_wan": 1196.42,
+   "net_inflow_wan": -111.58,
+   "year": 2024,
+   "source_org": "临沂市 2024 公报 + 城市统计年鉴户籍口径",
+   "source_url": "https://www.163.com/dy/article/K3K2Q2PT05568W0A.html",
+   "confidence": "medium"
+  },
+  "徐州市": {
+   "resident_wan": 901.0,
+   "hukou_wan": 1025.97,
+   "net_inflow_wan": -124.97,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2 三大区域（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "重庆市": {
+   "resident_wan": 3190.47,
+   "hukou_wan": 3404.72,
+   "net_inflow_wan": -214.25,
+   "year": 2024,
+   "source_org": "重庆市 2024 统计公报 + 城市统计年鉴户籍口径",
+   "source_url": "https://zhuanlan.zhihu.com/p/2061947160938254647",
+   "confidence": "medium"
+  },
+  "扬州市": {
+   "resident_wan": 458.68,
+   "hukou_wan": 442.18,
+   "net_inflow_wan": 16.5,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "盐城市": {
+   "resident_wan": 667.1,
+   "hukou_wan": 783.03,
+   "net_inflow_wan": -115.93,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "泰州市": {
+   "resident_wan": 447.4,
+   "hukou_wan": 480.87,
+   "net_inflow_wan": -33.47,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "镇江市": {
+   "resident_wan": 322.8,
+   "hukou_wan": 264.01,
+   "net_inflow_wan": 58.79,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "淮安市": {
+   "resident_wan": 452.35,
+   "hukou_wan": 544.64,
+   "net_inflow_wan": -92.29,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "连云港市": {
+   "resident_wan": 458.17,
+   "hukou_wan": 526.91,
+   "net_inflow_wan": -68.74,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "宿迁市": {
+   "resident_wan": 498.0,
+   "hukou_wan": 583.66,
+   "net_inflow_wan": -85.66,
+   "year": 2024,
+   "source_org": "江苏省统计局 19-2（2024）",
+   "source_url": "https://tj.jiangsu.gov.cn/2025/nj19/nj1902.htm",
+   "confidence": "high"
+  },
+  "南阳市": {
+   "resident_wan": 945.4,
+   "hukou_wan": 1217.6,
+   "net_inflow_wan": -272.2,
+   "year": 2024,
+   "source_org": "河南统计年鉴 2025",
+   "source_url": "https://www.toutiao.com/w/1879215478090954/",
+   "confidence": "high"
+  },
+  "新乡市": {
+   "resident_wan": 611.3,
+   "hukou_wan": 668.46,
+   "net_inflow_wan": -57.16,
+   "year": 2024,
+   "source_org": "河南统计年鉴 2025",
+   "source_url": "https://www.toutiao.com/w/1879215478090954/",
+   "confidence": "high"
+  },
+  "周口市": {
+   "resident_wan": 863.1,
+   "hukou_wan": 1257.01,
+   "net_inflow_wan": -393.91,
+   "year": 2024,
+   "source_org": "河南统计年鉴 2025",
+   "source_url": "https://www.toutiao.com/w/1879215478090954/",
+   "confidence": "high"
+  },
+  "商丘市": {
+   "resident_wan": 762.8,
+   "hukou_wan": 1013.95,
+   "net_inflow_wan": -251.15,
+   "year": 2024,
+   "source_org": "河南统计年鉴 2025",
+   "source_url": "https://www.toutiao.com/w/1879215478090954/",
+   "confidence": "high"
+  },
+  "信阳市": {
+   "resident_wan": 600.2,
+   "hukou_wan": 896.87,
+   "net_inflow_wan": -296.67,
+   "year": 2024,
+   "source_org": "河南统计年鉴 2025",
+   "source_url": "https://www.toutiao.com/w/1879215478090954/",
+   "confidence": "high"
+  },
+  "安阳市": {
+   "resident_wan": 539.4,
+   "hukou_wan": 629.89,
+   "net_inflow_wan": -90.49,
+   "year": 2024,
+   "source_org": "河南统计年鉴 2025",
+   "source_url": "https://www.toutiao.com/w/1879215478090954/",
+   "confidence": "high"
+  },
+  "汕头市": {
+   "resident_wan": 557.55,
+   "hukou_wan": 580.14,
+   "net_inflow_wan": -22.59,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "江门市": {
+   "resident_wan": 482.26,
+   "hukou_wan": 403.82,
+   "net_inflow_wan": 78.44,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "湛江市": {
+   "resident_wan": 712.08,
+   "hukou_wan": 871.28,
+   "net_inflow_wan": -159.2,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "肇庆市": {
+   "resident_wan": 413.38,
+   "hukou_wan": 458.05,
+   "net_inflow_wan": -44.67,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "揭阳市": {
+   "resident_wan": 568.21,
+   "hukou_wan": 711.17,
+   "net_inflow_wan": -142.96,
+   "year": 2024,
+   "source_org": "广东统计年鉴 2025",
+   "source_url": "https://mp.weixin.qq.com/s?__biz=MzU2NTY4MjU2Mg==&mid=2247491598&idx=1&sn=35a9c52051532f3e0aea67e430a02aea",
+   "confidence": "high"
+  },
+  "唐山市": {
+   "resident_wan": 772.28,
+   "hukou_wan": 744.66,
+   "net_inflow_wan": 27.62,
+   "year": 2024,
+   "source_org": "河北统计年鉴 2025（户籍为反推）",
+   "source_url": "https://www.163.com/dy/article/KTTUPKAM0556A0XW.html",
+   "confidence": "medium"
+  },
+  "廊坊市": {
+   "resident_wan": 546.9,
+   "hukou_wan": 497.18,
+   "net_inflow_wan": 49.72,
+   "year": 2024,
+   "source_org": "河北统计年鉴 2025（户籍为反推）",
+   "source_url": "https://www.163.com/dy/article/KTTUPKAM0556A0XW.html",
+   "confidence": "medium"
+  },
+  "邯郸市": {
+   "resident_wan": 918.21,
+   "hukou_wan": 1065.61,
+   "net_inflow_wan": -147.4,
+   "year": 2024,
+   "source_org": "河北统计年鉴 2025",
+   "source_url": "https://www.163.com/dy/article/KTTUPKAM0556A0XW.html",
+   "confidence": "high"
+  },
+  "沧州市": {
+   "resident_wan": 722.77,
+   "hukou_wan": 771.61,
+   "net_inflow_wan": -48.84,
+   "year": 2024,
+   "source_org": "河北统计年鉴 2025",
+   "source_url": "https://www.163.com/dy/article/KTTUPKAM0556A0XW.html",
+   "confidence": "high"
+  },
+  "邢台市": {
+   "resident_wan": 687.78,
+   "hukou_wan": 799.53,
+   "net_inflow_wan": -111.75,
+   "year": 2024,
+   "source_org": "河北统计年鉴 2025",
+   "source_url": "https://www.163.com/dy/article/KTTUPKAM0556A0XW.html",
+   "confidence": "high"
+  },
+  "漳州市": {
+   "resident_wan": 507.6,
+   "hukou_wan": 524.65,
+   "net_inflow_wan": -17.05,
+   "year": 2024,
+   "source_org": "漳州 2024 统计公报",
+   "source_url": "https://maptable.com/tjgb/2024/%e7%a6%8f%e5%bb%ba%e7%9c%81/%e6%bc%b3%e5%b7%9e%e5%b8%82/report/fu-jian-sheng-zhang-zhou-shi-2024-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao-2",
+   "confidence": "high"
+  },
+  "莆田市": {
+   "resident_wan": 319.2,
+   "hukou_wan": 366.67,
+   "net_inflow_wan": -47.47,
+   "year": 2024,
+   "source_org": "莆田市统计年鉴 2025",
+   "source_url": "https://www.putian.gov.cn/tjnj/pttjnj2025/htms/168.htm",
+   "confidence": "high"
+  },
+  "宁德市": {
+   "resident_wan": 316.7,
+   "hukou_wan": 352.34,
+   "net_inflow_wan": -35.64,
+   "year": 2024,
+   "source_org": "莆田市统计年鉴 2025（对比表）",
+   "source_url": "https://www.putian.gov.cn/tjnj/pttjnj2025/htms/168.htm",
+   "confidence": "high"
+  },
+  "德州市": {
+   "resident_wan": 548.28,
+   "hukou_wan": 587.2,
+   "net_inflow_wan": -38.92,
+   "year": 2024,
+   "source_org": "山东 2024 公报（户籍反推）",
+   "source_url": "https://www.163.com/dy/article/K3K2Q2PT05568W0A.html",
+   "confidence": "medium"
+  },
+  "东营市": {
+   "resident_wan": 220.83,
+   "hukou_wan": 197.3,
+   "net_inflow_wan": 23.53,
+   "year": 2024,
+   "source_org": "山东 2024 公报（户籍反推）",
+   "source_url": "https://www.163.com/dy/article/K3K2Q2PT05568W0A.html",
+   "confidence": "medium"
+  },
+  "桂林市": {
+   "resident_wan": 493.84,
+   "hukou_wan": 539.51,
+   "net_inflow_wan": -45.67,
+   "year": 2024,
+   "source_org": "桂林市 2024 统计公报",
+   "source_url": "https://tjj.guilin.gov.cn/tjsj_2/tjgb/t26864877.shtml",
+   "confidence": "high"
+  },
+  "宜昌市": {
+   "resident_wan": 392.7,
+   "hukou_wan": 380.09,
+   "net_inflow_wan": 12.61,
+   "year": 2024,
+   "source_org": "湖北 2024 数据 + 宜昌户籍",
+   "source_url": "https://www.10jqka.com.cn",
+   "confidence": "medium"
+  },
+  "南充市": {
+   "resident_wan": 548.9,
+   "hukou_wan": 697.7,
+   "net_inflow_wan": -148.8,
+   "year": 2024,
+   "source_org": "四川统计局（户籍为 2025 反推）",
+   "source_url": "https://www.sohu.com/a/1022898863_121123886",
+   "confidence": "low"
+  },
+  "济宁市": {
+   "resident_wan": 818.73,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "淄博市": {
+   "resident_wan": 463.67,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "威海市": {
+   "resident_wan": 291.46,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "泰安市": {
+   "resident_wan": 529.15,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "聊城市": {
+   "resident_wan": 580.34,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "枣庄市": {
+   "resident_wan": 380.5,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "菏泽市": {
+   "resident_wan": 850.82,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "芜湖市": {
+   "resident_wan": 379.7,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "阜阳市": {
+   "resident_wan": 804.1,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "滁州市": {
+   "resident_wan": 405.6,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "六安市": {
+   "resident_wan": 430.4,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "蚌埠市": {
+   "resident_wan": 326.2,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "马鞍山市": {
+   "resident_wan": 220.1,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "安庆市": {
+   "resident_wan": 409.8,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "赣州市": {
+   "resident_wan": 896.06,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "九江市": {
+   "resident_wan": 449.9,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "上饶市": {
+   "resident_wan": 635.09,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "宜春市": {
+   "resident_wan": 489.88,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "衡阳市": {
+   "resident_wan": 643.43,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "株洲市": {
+   "resident_wan": 383.78,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "岳阳市": {
+   "resident_wan": 498.75,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "常德市": {
+   "resident_wan": 516.87,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "襄阳市": {
+   "resident_wan": 528.0,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "荆州市": {
+   "resident_wan": 512.4,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "丽水市": {
+   "resident_wan": 253.2,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "遵义市": {
+   "resident_wan": 649.45,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "咸阳市": {
+   "resident_wan": 408.06,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "呼和浩特市": {
+   "resident_wan": 363.94,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "鄂尔多斯市": {
+   "resident_wan": 224.05,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "包头市": {
+   "resident_wan": 277.21,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  "三亚市": {
+   "resident_wan": 111.61,
+   "hukou_wan": null,
+   "net_inflow_wan": null,
+   "year": 2024,
+   "source_org": "2024 统计公报（仅常住，户籍待补）",
+   "source_url": "",
+   "confidence": "medium"
+  }
+ }
+}
